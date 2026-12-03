@@ -4,7 +4,7 @@ import {
   BarChart3, Settings, FileText, History, PackageCheck,
   ArrowDownToLine, ArrowUpFromLine, Bot, TrendingUp,
   ClipboardList, RepeatIcon, ArrowLeftRight, Receipt, Upload, Layers, Wheat,
-  Calculator, PieChart
+  Calculator, PieChart, Gauge
 } from "lucide-react";
 
 // Fonte única da navegação — usada pelo Layout (filtrar menu) e pela tela de
@@ -35,6 +35,7 @@ export const navigationGroups = [
     title: "Financeiro",
     icon: CreditCard,
     items: [
+      { title: "Dashboard Financeiro", url: "FinancialDashboard", icon: Gauge },
       { title: "Contas", url: "FinancialAccounts", icon: CreditCard },
       { title: "Contas a Receber", url: "Receivables", icon: ArrowDownToLine },
       { title: "Contas a Pagar", url: "Payables", icon: ArrowUpFromLine },
