@@ -8,7 +8,7 @@ export default function CategoryTable({ title, subtitle, rows, total, accent = "
     <Card>
       <CardHeader className="pb-2">
         <CardTitle className="text-base">{title}</CardTitle>
-        {subtitle && <p className="text-xs text-slate-500">{subtitle}</p>}
+        {subtitle && <p className="text-xs text-slate-500 print-hint">{subtitle}</p>}
       </CardHeader>
       <CardContent>
         {rows.length === 0 ? (
@@ -36,9 +36,9 @@ export default function CategoryTable({ title, subtitle, rows, total, accent = "
                       className="border-b last:border-0 hover:bg-slate-50 cursor-pointer"
                     >
                       <td className="py-2 pr-2 font-medium text-slate-800">{row.category}</td>
-                      <td className={`py-2 px-2 text-right font-semibold ${accent}`}>{formatBRL(row.total)}</td>
-                      <td className="py-2 px-2 text-right text-slate-500">{pct.toFixed(1)}%</td>
-                      <td className="py-2 px-2 text-right text-slate-500">{formatBRL(row.total / 12)}</td>
+                      <td className={`py-2 px-2 text-right font-semibold whitespace-nowrap ${accent}`}>{formatBRL(row.total)}</td>
+                      <td className="py-2 px-2 text-right text-slate-500 whitespace-nowrap">{pct.toFixed(1)}%</td>
+                      <td className="py-2 px-2 text-right text-slate-500 whitespace-nowrap">{formatBRL(row.total / 12)}</td>
                       <td className="py-2 pl-2 text-center text-slate-400">{row.count}</td>
                       <td className="text-slate-300"><ChevronRight className="w-4 h-4" /></td>
                     </tr>
@@ -48,9 +48,9 @@ export default function CategoryTable({ title, subtitle, rows, total, accent = "
               <tfoot>
                 <tr className="border-t-2 font-bold bg-slate-50">
                   <td className="py-2 pr-2">TOTAL</td>
-                  <td className={`py-2 px-2 text-right ${accent}`}>{formatBRL(total)}</td>
+                  <td className={`py-2 px-2 text-right whitespace-nowrap ${accent}`}>{formatBRL(total)}</td>
                   <td className="py-2 px-2 text-right">100%</td>
-                  <td className="py-2 px-2 text-right">{formatBRL(total / 12)}</td>
+                  <td className="py-2 px-2 text-right whitespace-nowrap">{formatBRL(total / 12)}</td>
                   <td className="py-2 pl-2 text-center">{rows.reduce((sum, row) => sum + row.count, 0)}</td>
                   <td></td>
                 </tr>

@@ -121,7 +121,20 @@ export default function AnnualBalance() {
   const branchLabel = branch === "all" ? "Todas as filiais" : (companyNames[branch] || "Filial");
 
   return (
-    <div className="p-6 max-w-7xl mx-auto space-y-6">
+    <div className="p-6 max-w-7xl mx-auto space-y-6 print:p-0 print:max-w-none print:space-y-4">
+      {/* Cabeçalho exclusivo da impressão */}
+      <div className="hidden print:block border-b-2 border-slate-900 pb-2">
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <h2 className="text-xl font-bold text-slate-900">Balancete Anual {year}</h2>
+            <p className="text-sm text-slate-700">{branchLabel}</p>
+          </div>
+          <p className="text-xs text-slate-500">
+            Emitido em {new Date().toLocaleString("pt-BR")}
+          </p>
+        </div>
+      </div>
+
       <div className="flex flex-wrap justify-between items-start gap-3 no-print">
         <div>
           <h1 className="text-3xl font-bold text-slate-900 flex items-center gap-2">
@@ -177,7 +190,7 @@ export default function AnnualBalance() {
 
           <MonthlyBalanceChart data={computed.months} />
 
-          <div className="grid xl:grid-cols-2 gap-4">
+          <div className="grid xl:grid-cols-2 gap-4 print-grid">
             <CategoryTable
               title="Balancete de saídas"
               subtitle="Clique em uma categoria para ver e reclassificar os lançamentos"
@@ -215,7 +228,16 @@ export default function AnnualBalance() {
       <style>{`
         @media print {
           .no-print { display: none !important; }
-          @page { size: A4 landscape; margin: 10mm; }
+          @page { size: A4 landscape; margin: 8mm; }
+          html, body { background: #fff !important; }
+          * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+          thead { display: table-header-group; }
+          tr { break-inside: avoid; }
+          .print-grid { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 6mm !important; }
+          .print-chart { height: 170px !important; }
+          .print-hint { display: none !important; }
+          table { font-size: 10px !important; }
+          th, td { padding: 3px 4px !important; }
         }
       `}</style>
     </div>

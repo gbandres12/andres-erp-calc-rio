@@ -19,7 +19,7 @@ export default function BranchBalanceTable({ rows }) {
           <Building2 className="w-4 h-4 text-violet-600" />
           Balanço por filial
         </CardTitle>
-        <p className="text-xs text-slate-500">Comparativo do ano entre todas as filiais</p>
+        <p className="text-xs text-slate-500 print-hint">Comparativo do ano entre todas as filiais</p>
       </CardHeader>
       <CardContent>
         {rows.length === 0 ? (
@@ -43,9 +43,9 @@ export default function BranchBalanceTable({ rows }) {
                   return (
                     <tr key={row.company_id} className="border-b last:border-0 hover:bg-slate-50">
                       <td className="py-2 pr-2 font-medium text-slate-800">{row.name}</td>
-                      <td className="py-2 px-2 text-right text-green-600 font-medium">{formatBRL(row.receitas)}</td>
-                      <td className="py-2 px-2 text-right text-red-600 font-medium">{formatBRL(row.despesas)}</td>
-                      <td className={`py-2 px-2 text-right font-bold ${resultado >= 0 ? "text-green-600" : "text-red-600"}`}>
+                      <td className="py-2 px-3 text-right text-green-600 font-medium whitespace-nowrap">{formatBRL(row.receitas)}</td>
+                      <td className="py-2 px-3 text-right text-red-600 font-medium whitespace-nowrap">{formatBRL(row.despesas)}</td>
+                      <td className={`py-2 px-3 text-right font-bold whitespace-nowrap ${resultado >= 0 ? "text-green-600" : "text-red-600"}`}>
                         {formatBRL(resultado)}
                       </td>
                       <td className="py-2 pl-2 text-right text-slate-500">{margem.toFixed(1)}%</td>

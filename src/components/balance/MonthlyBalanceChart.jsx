@@ -21,7 +21,7 @@ export default function MonthlyBalanceChart({ data }) {
         <p className="text-xs text-slate-500">Entradas x saídas por mês de vencimento</p>
       </CardHeader>
       <CardContent>
-        <div className="h-72 w-full">
+        <div className="h-72 w-full print-chart">
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
