@@ -1,0 +1,62 @@
+{
+  "name": "SystemLock",
+  "type": "object",
+  "properties": {
+    "is_locked": {
+      "type": "boolean",
+      "default": false,
+      "description": "Sistema bloqueado para usu\u00e1rios"
+    },
+    "title": {
+      "type": "string",
+      "description": "T\u00edtulo exibido na tela de bloqueio"
+    },
+    "message": {
+      "type": "string",
+      "description": "Mensagem principal do bloqueio"
+    },
+    "reactivation_message": {
+      "type": "string",
+      "description": "Orienta\u00e7\u00e3o de reativa\u00e7\u00e3o exibida ao usu\u00e1rio"
+    },
+    "allow_admins": {
+      "type": "boolean",
+      "default": true,
+      "description": "Administradores continuam com acesso mesmo com o sistema bloqueado"
+    },
+    "blocked_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Data/hora do bloqueio"
+    },
+    "blocked_by": {
+      "type": "string",
+      "description": "Email do administrador que aplicou o bloqueio"
+    }
+  },
+  "required": [
+    "is_locked"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

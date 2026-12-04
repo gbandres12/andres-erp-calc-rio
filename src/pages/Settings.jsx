@@ -4,9 +4,10 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Settings as SettingsIcon, Save, Building2, Bell, Shield, Palette, RefreshCw, Bot, Lock } from "lucide-react";
+import { Settings as SettingsIcon, Save, Building2, Bell, Shield, ShieldAlert, Palette, RefreshCw, Bot, Lock } from "lucide-react";
 import FinancialAlertsSettings from "@/components/settings/FinancialAlertsSettings";
 import DeletionPasswordSettings from "@/components/settings/DeletionPasswordSettings";
+import AccessLockSettings from "@/components/settings/AccessLockSettings";
 import { toast } from "sonner";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Switch } from "@/components/ui/switch";
@@ -63,6 +64,7 @@ export default function Settings() {
           <TabsTrigger value="notifications">Notificações</TabsTrigger>
           <TabsTrigger value="alerts">Alertas Financeiros</TabsTrigger>
           <TabsTrigger value="security">Segurança</TabsTrigger>
+          <TabsTrigger value="access">Bloqueio de Acesso</TabsTrigger>
           <TabsTrigger value="appearance">Aparência</TabsTrigger>
           <TabsTrigger value="integrations">Integrações</TabsTrigger>
         </TabsList>
@@ -221,6 +223,20 @@ export default function Settings() {
                 </div>
                 <DeletionPasswordSettings />
               </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="access">
+          <Card>
+            <CardHeader>
+              <div className="flex items-center gap-2">
+                <ShieldAlert className="h-5 w-5 text-red-600" />
+                <CardTitle>Bloqueio de Acesso</CardTitle>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <AccessLockSettings />
             </CardContent>
           </Card>
         </TabsContent>
