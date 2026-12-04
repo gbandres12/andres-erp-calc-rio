@@ -30,8 +30,12 @@ export default function AccessLockGate({ children }) {
   if (!user || !loaded) return children;
   if (!lock?.is_locked) return children;
 
+  const email = String(user.email || "").trim().toLowerCase();
+  const allowedEmails = (lock.allowed_emails || []).map((item) => String(item).trim().toLowerCase());
+  if (email && allowedEmails.includes(email)) return children;
+
   const isAdmin = user.role === "admin" || user.custom_role === "admin";
-  if (lock.allow_admins !== false && isAdmin) return children;
+  if (lock.allow_admins && isAdmin) return children;
 
   return <AccessBlockedScreen lock={lock} />;
 }

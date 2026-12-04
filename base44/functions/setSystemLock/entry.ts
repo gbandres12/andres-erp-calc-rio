@@ -13,12 +13,17 @@ export default async function (req: Request): Promise<Response> {
 
     const body = await req.json().catch(() => ({}));
 
+    const allowedEmails = Array.isArray(body.allowed_emails)
+      ? body.allowed_emails.map((email) => String(email).trim().toLowerCase()).filter(Boolean)
+      : [];
+
     const data = {
       is_locked: Boolean(body.is_locked),
       title: body.title || 'Pendência de pagamento',
       message: body.message || 'Seu acesso ao sistema foi bloqueado por pendência de pagamento.',
       reactivation_message: body.reactivation_message || 'Verifique com o administrador as configurações do sistema para reativação.',
-      allow_admins: body.allow_admins !== false,
+      allowed_emails: allowedEmails,
+      allow_admins: body.allow_admins === true,
       blocked_at: body.is_locked ? new Date().toISOString() : null,
       blocked_by: user.email
     };

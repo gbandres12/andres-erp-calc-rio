@@ -5,7 +5,8 @@ const DEFAULTS = {
   title: 'Pendência de pagamento',
   message: 'Seu acesso ao sistema foi bloqueado por pendência de pagamento.',
   reactivation_message: 'Verifique com o administrador as configurações do sistema para reativação.',
-  allow_admins: true,
+  allowed_emails: [],
+  allow_admins: false,
   blocked_at: null
 };
 
@@ -26,7 +27,8 @@ export default async function (req: Request): Promise<Response> {
         title: current.title || DEFAULTS.title,
         message: current.message || DEFAULTS.message,
         reactivation_message: current.reactivation_message || DEFAULTS.reactivation_message,
-        allow_admins: current.allow_admins !== false,
+        allowed_emails: Array.isArray(current.allowed_emails) ? current.allowed_emails : [],
+        allow_admins: current.allow_admins === true,
         blocked_at: current.blocked_at || null
       }
     });

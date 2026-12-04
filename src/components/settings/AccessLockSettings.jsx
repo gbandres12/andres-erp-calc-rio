@@ -13,11 +13,12 @@ const DEFAULTS = {
   title: "Pendência de pagamento",
   message: "Seu acesso ao sistema foi bloqueado por pendência de pagamento.",
   reactivation_message: "Verifique com o administrador as configurações do sistema para reativação.",
-  allow_admins: true
+  allowed_emails: []
 };
 
 export default function AccessLockSettings() {
   const [form, setForm] = useState(DEFAULTS);
+  const [emailsText, setEmailsText] = useState("");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
 
@@ -31,8 +32,9 @@ export default function AccessLockSettings() {
             title: current.title || DEFAULTS.title,
             message: current.message || DEFAULTS.message,
             reactivation_message: current.reactivation_message || DEFAULTS.reactivation_message,
-            allow_admins: current.allow_admins !== false
+            allowed_emails: current.allowed_emails || []
           });
+          setEmailsText((current.allowed_emails || []).join(", "));
         }
       })
       .catch(console.error)
@@ -42,14 +44,20 @@ export default function AccessLockSettings() {
   const handleChange = (field, value) => setForm((prev) => ({ ...prev, [field]: value }));
 
   const handleToggleLock = (value) => {
-    if (value && !window.confirm("Bloquear o acesso de todos os usuários que não são administradores?")) return;
+    if (value && !window.confirm("Bloquear o acesso de todos, exceto os e-mails liberados?")) return;
     handleChange("is_locked", value);
   };
 
   const handleSave = async () => {
     setSaving(true);
     try {
-      await base44.functions.invoke("setSystemLock", form);
+      const allowed_emails = emailsText
+        .split(/[,;\s]+/)
+        .map((email) => email.trim())
+        .filter(Boolean);
+
+      await base44.functions.invoke("setSystemLock", { ...form, allowed_emails, allow_admins: false });
+      setForm((prev) => ({ ...prev, allowed_emails }));
       toast.success(form.is_locked ? "Bloqueio de acesso ativado" : "Acesso liberado para todos os usuários");
     } catch (error) {
       toast.error(error?.response?.data?.error || "Não foi possível salvar o bloqueio de acesso");
@@ -76,7 +84,7 @@ export default function AccessLockSettings() {
           </p>
           <p className={`text-xs mt-1 ${form.is_locked ? "text-red-700" : "text-green-700"}`}>
             {form.is_locked
-              ? "Usuários sem permissão de administrador veem a tela de acesso bloqueado."
+              ? "Todos veem a tela de acesso bloqueado, exceto os e-mails liberados abaixo."
               : "Todos os usuários entram normalmente no sistema."}
           </p>
         </div>
@@ -85,17 +93,20 @@ export default function AccessLockSettings() {
       <div className="flex items-center justify-between gap-4 p-3 rounded-lg border border-slate-200">
         <div>
           <Label className="text-sm font-semibold">Bloquear acesso ao sistema</Label>
-          <p className="text-xs text-slate-500 mt-1">Aplicado a todos os usuários, por filial ou por pendência financeira.</p>
+          <p className="text-xs text-slate-500 mt-1">Aplicado a todos os usuários, por pendência de pagamento.</p>
         </div>
         <Switch checked={form.is_locked} onCheckedChange={handleToggleLock} />
       </div>
 
-      <div className="flex items-center justify-between gap-4 p-3 rounded-lg border border-slate-200">
-        <div>
-          <Label className="text-sm font-semibold">Manter acesso para administradores</Label>
-          <p className="text-xs text-slate-500 mt-1">Recomendado: permite que você reative o sistema depois.</p>
-        </div>
-        <Switch checked={form.allow_admins} onCheckedChange={(v) => handleChange("allow_admins", v)} />
+      <div className="space-y-2">
+        <Label>E-mails com acesso liberado</Label>
+        <Textarea
+          rows={2}
+          value={emailsText}
+          onChange={(e) => setEmailsText(e.target.value)}
+          placeholder="pa6659206@gmail.com, gabriellimaandres@gmail.com"
+        />
+        <p className="text-xs text-slate-500">Separe os e-mails por vírgula. Só esses usuários entram com o sistema bloqueado.</p>
       </div>
 
       <div className="space-y-2">
