@@ -43,6 +43,7 @@ export const navigationGroups = [
       { title: "Recorrências", url: "RecurringTransactions", icon: RepeatIcon },
       { title: "Extrato por CC", url: "CostCenterReport", icon: Layers },
       { title: "Balancete Anual", url: "AnnualBalance", icon: PieChart },
+      { title: "Relatório Anual Consolidado", url: "AnnualConsolidatedReport", icon: BarChart3 },
       { title: "Relatório Diário", url: "DailyFinancialReport", icon: BarChart3 },
       { title: "Conciliação", url: "CashReconciliation", icon: Calculator },
       { title: "Clientes/Fornecedores", url: "Contacts", icon: Users }

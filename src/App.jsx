@@ -9,6 +9,7 @@ import FiscalImport from './pages/FiscalImport';
 import CostCenterReport from './pages/CostCenterReport';
 import AnnualBalance from './pages/AnnualBalance';
 import FinancialDashboard from './pages/FinancialDashboard';
+import AnnualConsolidatedReport from './pages/AnnualConsolidatedReport';
 import ClientDeliveries from './pages/ClientDeliveries';
 import Cubage from './pages/Cubage';
 import CashReconciliation from './pages/CashReconciliation';
@@ -81,6 +82,7 @@ const AuthenticatedApp = () => {
       <Route path="/CostCenterReport" element={<LayoutWrapper currentPageName="CostCenterReport"><CostCenterReport /></LayoutWrapper>} />
       <Route path="/AnnualBalance" element={<LayoutWrapper currentPageName="AnnualBalance"><AnnualBalance /></LayoutWrapper>} />
       <Route path="/FinancialDashboard" element={<LayoutWrapper currentPageName="FinancialDashboard"><FinancialDashboard /></LayoutWrapper>} />
+      <Route path="/AnnualConsolidatedReport" element={<LayoutWrapper currentPageName="AnnualConsolidatedReport"><AnnualConsolidatedReport /></LayoutWrapper>} />
       <Route path="/ClientDeliveries" element={<LayoutWrapper currentPageName="ClientDeliveries"><ClientDeliveries /></LayoutWrapper>} />
       <Route path="/Cubage" element={<LayoutWrapper currentPageName="Cubage"><Cubage /></LayoutWrapper>} />
       <Route path="/CashReconciliation" element={<LayoutWrapper currentPageName="CashReconciliation"><CashReconciliation /></LayoutWrapper>} />
